@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>French Connection Bakery, Mumbai</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+  <style>
+    :root {
+      --red: #b3121f;
+      --dark-red: #8a0d17;
+      --white: #fff;
+      --ink: #2b2b2b;
+      --grey: #6b6b6b;
+      --line: #e3d4d4;
+      --tint: #fbf3f3;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: bold;
+      margin: 0 0 10px;
+      line-height: 1.2
+    }
+
+    a {
+      color: var(--red)
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    .topbar {
+      background: var(--red);
+      color: var(--white);
+      font-size: 14px;
+      padding: 6px 0
+    }
+
+    header {
+      border-bottom: 2px solid var(--red)
+    }
+
+    header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      padding-bottom: 14px
+    }
+
+    .brand {
+      font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--red);
+      text-decoration: none
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px
+    }
+
+    nav a:hover {
+      color: var(--red);
+      text-decoration: underline
+    }
+
+    .hero {
+      background: var(--red);
+      color: var(--white);
+      padding: 70px 0
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      max-width: 560px
+    }
+
+    .hero p {
+      max-width: 480px;
+      margin: 0 0 24px;
+      font-size: 17px
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--red);
+      padding: 11px 22px;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid var(--white)
+    }
+
+    .btn:hover {
+      background: var(--red);
+      color: var(--white)
+    }
+
+    .btn.solid {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+      cursor: pointer;
+      font-size: 15px
+    }
+
+    .btn.solid:hover {
+      background: var(--dark-red);
+      border-color: var(--dark-red)
+    }
+
+    section {
+      padding: 56px 0
+    }
+
+    h2 {
+      font-size: 30px;
+      color: var(--red);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 22px
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 40px
+    }
+
+    .hours {
+      background: var(--tint);
+      border-left: 4px solid var(--red);
+      padding: 18px 20px
+    }
+
+    .hours h3 {
+      color: var(--red);
+      font-size: 18px
+    }
+
+    .hours p {
+      margin: 0 0 6px
+    }
+
+    .menu {
+      background: var(--tint)
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 48px
+    }
+
+    .item {
+      padding: 12px 0;
+      border-bottom: 1px dotted #c9a9a9
+    }
+
+    .item b {
+      font-family: Georgia, serif;
+      font-size: 18px
+    }
+
+    .item span {
+      display: block;
+      color: var(--grey);
+      font-size: 14px
+    }
+
+    .small {
+      color: var(--grey);
+      font-size: 14px;
+      margin-top: 18px
+    }
+
+    .script {
+      font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+      font-size: 1.3em
+    }
+
+    form {
+      display: grid;
+      gap: 12px
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px;
+      font: inherit;
+      border: 1px solid #b9a0a0;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 0
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--red);
+      outline-offset: 0
+    }
+
+    #thanks {
+      display: none;
+      color: var(--red);
+      font-weight: bold;
+      margin: 0
+    }
+
+    footer {
+      background: var(--red);
+      color: var(--white);
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 14px
+    }
+
+    @media (max-width:700px) {
+      .hero h1 {
+        font-size: 32px
+      }
+
+      .cols,
+      .menu-list {
+        grid-template-columns: 1fr
+      }
+
+      nav a {
+        margin: 0 14px 0 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="wrap">Mumbai &nbsp;|&nbsp; Fresh bakes every day</div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">French Connection Bakery</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Baked fresh, every morning.</h1>
+        <p>Cakes, pastries, breads and cookies from your neighbourhood bakery. Drop by, or order ahead for your next
+          celebration.</p>
+        <a class="btn" href="#menu">See the menu</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap cols">
+        <div>
+          <h2>About us</h2>
+          <p>French Connection Bakery is a local bakery in Evershine Nagar, Mumbai. We bake in small batches, so what
+            you pick up at the counter is fresh that day.</p>
+          <p>From a simple loaf for breakfast to a custom cake for a birthday, we’re happy to help you get it right.</p>
+        </div>
+        <div class="hours">
+          <h3>Find us</h3>
+          <p>Evershine Nagar</p>
+          <p>Phone: <a href="tel:09022632373">090226 32373</a></p>
+          <p>Hours: 9 AM to 11 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <h2>Our menu</h2>
+        <div class="menu-list">
+          <div class="item"><b>Cakes</b><span>Birthday and celebration cakes, made to order</span></div>
+          <div class="item"><b>Pastries</b><span>Fresh pastries and croissants</span></div>
+          <div class="item"><b>Breads</b><span>Loaves, buns and pav</span></div>
+          <div class="item"><b>Cookies</b><span>Baked in small batches</span></div>
+          <div class="item"><b>Savoury</b><span>Puffs, patties and tea-time snacks</span></div>
+          <div class="item"><b>Custom orders</b><span>Tell us the date and flavour, we’ll do the rest</span></div>
+        </div>
+        <p class="small">Items and prices change from day to day. Please ask for today’s availability.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap cols">
+        <div>
+          <h2>Order or enquire</h2>
+          <p>For custom cakes, please let us know at least a day ahead. Fill in the form and we’ll call you back.</p>
+          <p><b>Address:</b> Evershine Nagar<br><b>Phone:</b> <a href="tel:09022632373">090226 32373</a></p>
+        </div>
+        <form id="enquiry">
+          <label>Name<input type="text" required></label>
+          <label>Phone<input type="tel" required></label>
+          <label>Enquiry about
+            <select>
+              <option>Custom cake</option>
+              <option>Pastries and breads</option>
+              <option>Bulk order</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea rows="3"></textarea></label>
+          <button class="btn solid" type="submit">Send</button>
+          <p id="thanks">Thank you, we’ll be in touch soon.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 <span class="script">French Connection Bakery</span>, Evershine Nagar</footer>
+
+  <script>
+    document.getElementById('enquiry').addEventListener('submit', function (e) {
+      e.preventDefault();
+      this.reset();
+      document.getElementById('thanks').style.display = 'block';
+    });
+  </script>
+</body>
+
+</html>
